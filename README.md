@@ -17,20 +17,27 @@ The dashboard provides an interactive environment where users can explore transa
 
 ## 📊 Dashboard Preview
 
-### 1. Transaction Amount – Line Chart
-![Transaction Amount Line Chart](Dashboard/UPI.png)
+## 📊 Dashboard Preview
 
-### 2. Transaction Amount – Column Chart
-![Transaction Amount Column Chart](Dashboard/UPI1.png)
+<p align="center">
+  <img src="./UPI.png" width="100%" alt="UPI Transaction Amount Line Chart"/>
+</p>
 
-### 3. Remaining Balance – Line Chart
-![Remaining Balance Line Chart](Dashboard/UPI2.png)
+<p align="center">
+  <img src="./UPI1.png" width="100%" alt="UPI Transaction Amount Column Chart"/>
+</p>
 
-### 4. Remaining Balance – Column Chart
-![Remaining Balance Column Chart](Dashboard/UPI3.png)
+<p align="center">
+  <img src="./UPI2.png" width="100%" alt="UPI Remaining Balance Line Chart"/>
+</p>
 
-### 5. Monthly and City-wise Transaction Details
-![Transaction Details](Dashboard/UPI4.png)
+<p align="center">
+  <img src="./UPI3.png" width="100%" alt="UPI Remaining Balance Column Chart"/>
+</p>
+
+<p align="center">
+  <img src="./UPI4.png" width="100%" alt="UPI Monthly Transaction Details"/>
+</p>
 
 ## ❗ 2. Problem Statement
 
