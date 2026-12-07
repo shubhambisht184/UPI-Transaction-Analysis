@@ -15,28 +15,27 @@ The project transforms raw transaction data into meaningful visual insights, ena
 
 The dashboard provides an interactive environment where users can explore transaction data through filters, slicers, charts, and tables.
 
-## 📊 Dashboard Preview
 
 ## 📊 Dashboard Preview
 
 <p align="center">
-  <img src="./UPI.png" width="100%" alt="UPI Transaction Amount Line Chart"/>
+  <img src="./UPI.png" width="80%" alt="UPI Transaction Amount Line Chart"/>
 </p>
 
 <p align="center">
-  <img src="./UPI1.png" width="100%" alt="UPI Transaction Amount Column Chart"/>
+  <img src="./UPI1.png" width="80%" alt="UPI Transaction Amount Column Chart"/>
 </p>
 
 <p align="center">
-  <img src="./UPI2.png" width="100%" alt="UPI Remaining Balance Line Chart"/>
+  <img src="./UPI2.png" width="80%" alt="UPI Remaining Balance Line Chart"/>
 </p>
 
 <p align="center">
-  <img src="./UPI3.png" width="100%" alt="UPI Remaining Balance Column Chart"/>
+  <img src="./UPI3.png" width="80%" alt="UPI Remaining Balance Column Chart"/>
 </p>
 
 <p align="center">
-  <img src="./UPI4.png" width="100%" alt="UPI Monthly Transaction Details"/>
+  <img src="./UPI4.png" width="80%" alt="UPI Monthly Transaction Details"/>
 </p>
 
 ## ❗ 2. Problem Statement
