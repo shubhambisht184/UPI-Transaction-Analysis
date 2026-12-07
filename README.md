@@ -15,6 +15,18 @@ The project transforms raw transaction data into meaningful visual insights, ena
 
 The dashboard provides an interactive environment where users can explore transaction data through filters, slicers, charts, and tables.
 
+## 📊 Dashboard Preview
+
+![Transaction Amount Line Chart](images/UPI.webp)
+
+![Transaction Amount Column Chart](images/UPI1.webp)
+
+![Remaining Balance Line Chart](images/UPI2.webp)
+
+![Remaining Balance Column Chart](images/UPI3.webp)
+
+![Monthly and City-wise Transaction Details](images/UPI4.webp)
+
 ## ❗ 2. Problem Statement
 
 With the increasing adoption of digital payment systems, financial transactions generate large volumes of data every day.
