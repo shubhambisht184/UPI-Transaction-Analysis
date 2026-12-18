@@ -1,400 +1,405 @@
-# UPI-Transaction-Analysis
+# Marketing-Campaign-Analysis
 
-# 💳 UPI Transaction Analytics Dashboard | Power BI
+# 📊 Marketing Campaign Performance Analysis | Python
 
-![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-yellow)
-![Excel](https://img.shields.io/badge/Excel-Data%20Source-green)
-![Status](https://img.shields.io/badge/Project-Completed-success)
-![Domain](https://img.shields.io/badge/Domain-Financial%20Analytics-blue)
+![Python](https://img.shields.io/badge/Python-Data%20Analysis-blue)
+![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-purple)
+![Project](https://img.shields.io/badge/Project-Completed-success)
+![Domain](https://img.shields.io/badge/Domain-Marketing%20Analytics-blue)
 
 ## 📌 1. Project Overview
 
-The **UPI Transaction Analytics Dashboard** is an interactive Business Intelligence project developed using Microsoft Power BI to analyze transaction performance, payment trends, customer behavior, and banking activities.
+The **Marketing Campaign Performance Analysis** project compares two digital advertising campaigns — Facebook Ads and AdWords — using daily campaign data from 2019.
 
-The project transforms raw transaction data into meaningful visual insights, enabling stakeholders to monitor transaction success rates, identify payment patterns, understand customer preferences, and evaluate financial performance.
+The objective is to evaluate campaign performance in terms of clicks, conversions, and advertising costs. Using Python, statistical analysis, and data visualization, the project explores which platform generated more conversions and how effectively clicks translated into conversions.
 
-The dashboard provides an interactive environment where users can explore transaction data through filters, slicers, charts, and tables.
+The analysis converts campaign data into meaningful insights that can help marketing teams evaluate channel performance and make informed advertising decisions.
 
+> **Project scope:** This is a comparative campaign analysis using statistical testing. It is not a randomized A/B test, as the dataset does not document randomized assignment of users to control and treatment groups.
 
-## 📊 Dashboard Preview
+## 📊 2. Analysis & Visualization Preview
 
-<p align="center">
-  <img src="./UPI.png" width="80%" alt="UPI Transaction Amount Line Chart"/>
-</p>
-
-<p align="center">
-  <img src="./UPI1.png" width="80%" alt="UPI Transaction Amount Column Chart"/>
-</p>
+### 1. Distribution of Facebook Ad Clicks and Conversions
 
 <p align="center">
-  <img src="./UPI2.png" width="80%" alt="UPI Remaining Balance Line Chart"/>
+  <img src="./Visualizations/facebook_clicks_conversions_distribution.png" width="90%" alt="Facebook ad clicks and conversions distribution"/>
 </p>
+
+### 2. Distribution of AdWords Ad Clicks and Conversions
 
 <p align="center">
-  <img src="./UPI3.png" width="80%" alt="UPI Remaining Balance Column Chart"/>
+  <img src="./Visualizations/adwords_clicks_conversions_distribution.png" width="90%" alt="AdWords ad clicks and conversions distribution"/>
 </p>
+
+### 3. Daily Conversion Category Comparison
 
 <p align="center">
-  <img src="./UPI4.png" width="80%" alt="UPI Monthly Transaction Details"/>
+  <img src="./Visualizations/conversion_category_comparison.png" width="90%" alt="Daily conversion category comparison for Facebook and AdWords"/>
 </p>
 
-## ❗ 2. Problem Statement
+### 4. Relationship Between Clicks and Conversions
 
-With the increasing adoption of digital payment systems, financial transactions generate large volumes of data every day.
+<p align="center">
+  <img src="./Visualizations/clicks_vs_conversions_by_platform.png" width="90%" alt="Clicks versus conversions for Facebook and AdWords"/>
+</p>
 
-However, raw transaction data alone does not provide meaningful business insights.
+### 5. Facebook Clicks vs. Predicted Conversions – Linear Regression
 
-Businesses and financial stakeholders need an effective way to:
+<p align="center">
+  <img src="./Visualizations/facebook_regression_fit.png" width="90%" alt="Facebook clicks and conversions linear regression"/>
+</p>
 
-- Monitor successful and failed transactions.
-- Identify transaction patterns and trends over time.
-- Understand customer payment preferences.
-- Analyze transaction distribution across cities.
-- Compare payment methods and transaction types.
-- Evaluate banking activities and merchant performance.
-- Identify potential areas for improving payment reliability.
+### 6. Weekly Facebook Conversions
 
-**Problem:** How can raw UPI transaction data be transformed into an interactive analytical dashboard that helps stakeholders understand transaction performance and make informed business decisions?
+<p align="center">
+  <img src="./Visualizations/weekly_facebook_conversions.png" width="90%" alt="Weekly Facebook conversions"/>
+</p>
 
-## 🎯 3. Project Objectives
+### 7. Monthly Facebook Conversions
+
+<p align="center">
+  <img src="./Visualizations/monthly_facebook_conversions.png" width="90%" alt="Monthly Facebook conversions"/>
+</p>
+
+### 8. Monthly Cost per Facebook Conversion
+
+<p align="center">
+  <img src="./Visualizations/monthly_cost_per_facebook_conversion.png" width="90%" alt="Monthly cost per Facebook conversion"/>
+</p>
+
+## ❗ 3. Problem Statement
+
+A marketing agency wants to maximize the return on investment (ROI) of its clients' advertising campaigns. The agency has run campaigns on Facebook and AdWords and needs to understand which platform performs better in generating clicks and conversions while managing advertising costs.
+
+**Problem:** How can campaign data be analyzed to compare Facebook Ads and AdWords, identify the stronger conversion channel, and support more effective advertising decisions?
+
+The analysis focuses on the following questions:
+
+- Which advertising platform generates more conversions?
+- How frequently does each platform achieve high-conversion days?
+- Is there a relationship between ad clicks and conversions?
+- Is the difference in average conversions statistically significant?
+- Can Facebook conversions be estimated from the number of clicks?
+- How do Facebook conversions and cost per conversion vary over time?
+
+## 🎯 4. Project Objectives
 
 The primary objectives of this project are:
 
-1. Analyze overall transaction performance.
-2. Track successful and failed transaction volumes.
-3. Monitor transaction trends on a monthly basis.
-4. Identify popular payment methods and transaction types.
-5. Analyze transaction distribution across different cities.
-6. Understand customer demographics and payment behavior.
-7. Compare sending and receiving banks.
-8. Evaluate transaction amounts and remaining balances.
-9. Provide interactive visualizations for better decision-making.
-10. Convert raw data into actionable business insights.
+1. Understand and prepare the marketing campaign dataset.
+2. Compare clicks and conversions across Facebook and AdWords.
+3. Analyze the distribution of daily clicks and conversions.
+4. Categorize days based on conversion volumes.
+5. Measure the relationship between clicks and conversions.
+6. Perform statistical hypothesis testing to compare average conversions.
+7. Build a linear regression model to estimate Facebook conversions.
+8. Analyze weekly and monthly Facebook conversion trends.
+9. Evaluate monthly Facebook cost per conversion.
+10. Derive actionable insights to support campaign optimization.
 
-## 💼 4. Business Requirements
+## 💼 5. Business Requirements
 
 | Business Requirement | Analytical Purpose |
 |---|---|
-| Transaction Monitoring | Track total transaction volume |
-| Success Rate Analysis | Monitor successful transactions |
-| Failure Analysis | Identify failed transaction patterns |
-| Monthly Analysis | Understand transaction trends |
-| Payment Method Analysis | Compare QR Code, UPI ID and Phone Number |
-| City Analysis | Understand geographical distribution |
-| Customer Analysis | Explore age and gender distribution |
-| Bank Analysis | Compare sending and receiving banks |
-| Merchant Analysis | Understand merchant transaction patterns |
-| Device Analysis | Analyze device usage |
+| Campaign Performance | Compare clicks and conversions across platforms |
+| Conversion Analysis | Identify the platform generating more conversions |
+| Conversion Category Analysis | Compare the frequency of low- and high-conversion days |
+| Click-to-Conversion Relationship | Understand how clicks relate to conversions |
+| Statistical Testing | Evaluate whether the difference in average conversions is statistically significant |
+| Predictive Analysis | Estimate Facebook conversions from ad clicks |
+| Weekly Trend Analysis | Identify weekday conversion patterns |
+| Monthly Trend Analysis | Monitor monthly conversion performance |
+| Cost Efficiency | Track monthly cost per Facebook conversion |
 
-## 📂 5. Dataset Description
+## 📂 6. Dataset Description
 
-The dataset contains **20,000 transaction records and 20 columns**, covering transaction activity from January 2024 to December 2024.
+The dataset contains **365 daily records** covering the period from **January 1, 2019, to December 31, 2019**. It includes campaign performance metrics for Facebook Ads and AdWords.
 
-**Dataset Source:** Excel file (UPI Transactions.xlsx)
+**Dataset Source:** `marketing_campaign.csv`
 
 ### Dataset Attributes
 
-| Column Name | Description |
+The notebook works with the following campaign metrics:
+
+| Attribute | Description |
 |---|---|
-| TransactionID | Unique transaction identifier |
-| TransactionDate | Date of transaction |
-| TransactionTime | Time of transaction |
-| Amount | Transaction amount |
-| RemainingBalance | Balance remaining after transaction |
-| BankNameSent | Sending bank name |
-| BankNameReceived | Receiving bank name |
-| City | Customer city |
-| Gender | Customer gender |
-| CustomerAge | Customer age |
-| TransactionType | Payment or Transfer |
-| Status | Success or Failed |
-| PaymentMethod | QR Code, UPI ID or Phone Number |
-| PaymentMode | Instant or Scheduled |
-| DeviceType | Mobile, Laptop or Tablet |
-| MerchantName | Merchant receiving payment |
-| Purpose | Transaction purpose |
-| Currency | Transaction currency |
-| CustomerAccountNumber | Customer account reference |
-| MerchantAccountNumber | Merchant account reference |
+| Date | Date corresponding to the daily campaign record |
+| Facebook Ad Views | Number of times Facebook ads were viewed |
+| Facebook Ad Clicks | Number of clicks received by Facebook ads |
+| Facebook Ad Conversions | Number of conversions from Facebook ads |
+| Cost per Facebook Ad | Facebook advertising cost |
+| Facebook Click-Through Rate | Ratio of Facebook ad clicks to views |
+| Facebook Conversion Rate | Ratio of Facebook conversions to clicks |
+| Facebook Cost per Click | Facebook advertising cost per click |
+| AdWords Ad Views | Number of times AdWords ads were viewed |
+| AdWords Ad Clicks | Number of clicks received by AdWords ads |
+| AdWords Ad Conversions | Number of conversions from AdWords ads |
+| Cost per AdWords Ad | AdWords advertising cost |
+| AdWords Click-Through Rate | Ratio of AdWords clicks to views |
+| AdWords Conversion Rate | Ratio of AdWords conversions to clicks |
+| AdWords Cost per Click | AdWords advertising cost per click |
 
-### Dataset Summary
+## 🛠️ 7. Tools & Technologies
 
-| Parameter | Value |
-|---|---:|
-| Total Records | 20,000 |
-| Total Columns | 20 |
-| Time Period | 2024 |
-| Transaction Statuses | 2 |
-| Transaction Types | 2 |
-| Payment Methods | 3 |
-| Cities | 4 |
-| Device Types | 3 |
-| Currencies | 4 |
-
-## 🛠️ 6. Tools & Technologies
-
-| Tool | Purpose |
+| Tool / Library | Purpose |
 |---|---|
-| Microsoft Power BI | Dashboard development and visualization |
-| Power Query | Data cleaning and transformation |
-| DAX | Calculated measures and analytical calculations |
-| Microsoft Excel | Data source and initial exploration |
-| Power BI Desktop | Report development and design |
+| Python | Data analysis and statistical computing |
+| Pandas | Data loading, cleaning, and manipulation |
+| NumPy | Numerical operations |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical charts and visual exploration |
+| SciPy | Statistical hypothesis testing |
+| Scikit-learn | Linear regression and model evaluation |
+| Statsmodels | Time-series and statistical analysis |
+| Jupyter Notebook | Interactive analysis environment |
 
 ### Technical Skills
 
-- Data Cleaning
-- Data Transformation
-- Data Modeling
+- Data Cleaning and Preprocessing
+- Exploratory Data Analysis (EDA)
 - Data Visualization
-- Business Intelligence
-- KPI Development
-- Interactive Reporting
-- Exploratory Data Analysis
+- Statistical Analysis
+- Hypothesis Testing
+- Correlation Analysis
+- Linear Regression
+- Time-Based Trend Analysis
+- Business Insight Generation
 
-## 🔄 7. Project Workflow
+## 🔄 8. Project Workflow
 
 The project follows a structured data analytics workflow:
 
 **Step 1: Data Collection**
-- Imported the UPI transaction dataset from Microsoft Excel.
-- Examined the available columns and data structure.
+- Loaded the marketing campaign dataset using Pandas.
+- Reviewed the dataset structure and available campaign metrics.
 
 **Step 2: Data Understanding**
-- Identified transaction-related attributes.
-- Examined categorical and numerical fields.
-- Understood the relationships between customers, banks, merchants, and transactions.
+- Inspected the first records, data types, and descriptive statistics.
+- Converted the `Date` column into datetime format.
 
-**Step 3: Data Cleaning & Transformation**
-- Inspected missing and null values.
-- Checked data types.
-- Prepared date and time columns.
-- Reviewed categorical values.
-- Ensured numerical fields were suitable for analysis.
+**Step 3: Exploratory Data Analysis**
+- Examined the distributions of clicks and conversions.
+- Compared Facebook and AdWords campaign performance.
+- Grouped daily conversions into conversion categories.
 
-**Step 4: Data Modeling**
-- Prepared the dataset for analytical reporting.
-- Organized fields for efficient visual analysis.
+**Step 4: Correlation Analysis**
+- Created scatter plots to explore clicks versus conversions.
+- Calculated correlation coefficients for both platforms.
 
-**Step 5: DAX & KPI Development**
-- Developed analytical calculations for transaction monitoring.
-- Prepared measures for transaction volume, success rate, and financial analysis.
+**Step 5: Hypothesis Testing**
+- Formulated null and alternative hypotheses.
+- Compared average conversions using an independent-samples Welch t-test.
+- Interpreted the test statistic and p-value.
 
-**Step 6: Dashboard Development**
-- Created interactive charts and visualizations.
-- Added slicers for dynamic filtering.
-- Designed monthly transaction analysis.
-- Used bookmark navigation for report interaction.
+**Step 6: Regression Analysis**
+- Used Facebook ad clicks as the independent variable.
+- Used Facebook ad conversions as the dependent variable.
+- Trained and evaluated a linear regression model.
 
-**Step 7: Insights & Recommendations**
-- Evaluated transaction performance.
-- Identified patterns in payment methods and customer behavior.
-- Translated analytical findings into business recommendations.
+**Step 7: Time-Based Analysis**
+- Analyzed Facebook conversions by weekday and month.
+- Calculated monthly cost per Facebook conversion.
+- Performed a cointegration test on Facebook advertising cost and conversions.
 
-## 📊 8. Key Performance Indicators (KPIs)
+**Step 8: Business Insights**
+- Summarized campaign performance differences.
+- Identified conversion and cost trends.
+- Developed recommendations based on the analysis.
 
-The following KPIs are relevant to the dashboard:
+## 📊 9. Statistical Analysis & Hypothesis Testing
 
-| KPI | Business Purpose |
-|---|---|
-| Total Transactions | Measures transaction volume |
-| Successful Transactions | Measures completed payments |
-| Failed Transactions | Measures unsuccessful payments |
-| Transaction Success Rate | Evaluates payment reliability |
-| Transaction Failure Rate | Measures transaction failures |
-| Average Transaction Amount | Measures average payment value |
-| Total Transaction Amount | Measures transaction value, after currency normalization |
+The project investigates whether Facebook advertising generates a greater average number of conversions than AdWords.
 
-### Suggested DAX Measures
+**Null Hypothesis (H₀):** The mean number of Facebook conversions is less than or equal to the mean number of AdWords conversions.
 
-**Total Transactions**
-```dax
-Total Transactions =
-COUNT('UPI Transactions'[TransactionID])
-```
+\[
+H_0: \mu_{Facebook} \leq \mu_{AdWords}
+\]
 
-**Successful Transactions**
-```dax
-Successful Transactions =
-CALCULATE(
-    [Total Transactions],
-    'UPI Transactions'[Status] = "Success"
-)
-```
+**Alternative Hypothesis (H₁):** The mean number of Facebook conversions is greater than the mean number of AdWords conversions.
 
-**Failed Transactions**
-```dax
-Failed Transactions =
-CALCULATE(
-    [Total Transactions],
-    'UPI Transactions'[Status] = "Failed"
-)
-```
+\[
+H_1: \mu_{Facebook} > \mu_{AdWords}
+\]
 
-**Success Rate**
-```dax
-Success Rate =
-DIVIDE(
-    [Successful Transactions],
-    [Total Transactions],
-    0
-)
-```
+### Test Results
 
-**Failure Rate**
-```dax
-Failure Rate =
-DIVIDE(
-    [Failed Transactions],
-    [Total Transactions],
-    0
-)
-```
+The notebook reports the following results:
 
-*Note: These are suggested measures for the project. Adjust the table name to match your Power BI model.*
+| Metric | Facebook Ads | AdWords |
+|---|---:|---:|
+| Mean Daily Conversions | 11.74 | 5.98 |
 
-## 📈 9. Dashboard Features
-
-The Power BI report includes interactive analytical elements such as:
-
-- Multiple slicers for dynamic data filtering.
-- Monthly transaction trend analysis.
-- Line charts for time-based analysis.
-- Column charts for categorical comparisons.
-- Bookmark navigation for interactive report navigation.
-- Tabular transaction-level analysis.
-- Interactive exploration of transaction attributes.
-
-### Main Analysis Areas
-
-**1. Transaction Performance**
-- Successful versus failed transactions.
-- Overall transaction volume.
-- Transaction performance monitoring.
-
-**2. Monthly Transaction Analysis**
-- Monthly transaction trends.
-- Changes in transaction activity.
-- Time-based comparisons.
-
-**3. Payment Method Analysis**
-- QR Code transactions.
-- UPI ID transactions.
-- Phone Number transactions.
-
-**4. Customer Analysis**
-- Customer age distribution.
-- Gender distribution.
-- Customer transaction patterns.
-
-**5. Banking & Geographical Analysis**
-- Sending and receiving bank analysis.
-- City-wise transaction distribution.
-- Merchant-level transaction analysis.
-
-## 🔍 10. Key Findings from the Dataset
-
-Based on the uploaded dataset:
-
-| Finding | Result |
+| Statistical Measure | Result |
 |---|---:|
-| Total Transactions | 20,000 |
-| Successful Transactions | 16,000 |
-| Failed Transactions | 4,000 |
-| Success Rate | 80% |
-| Failure Rate | 20% |
-| Payment Transactions | 10,000 |
-| Transfer Transactions | 10,000 |
+| T-statistic | 32.88 |
+| P-value | 9.35 × 10⁻¹³⁴ |
+| Significance Level | 0.05 |
 
-### Additional Observations
+**Interpretation:** The reported p-value is substantially below 0.05, providing strong evidence of a difference in average conversions, with Facebook having the higher sample mean.
 
-- The dataset contains three payment methods: QR Code, UPI ID, and Phone Number.
-- Four cities are represented: Delhi, Bangalore, Hyderabad, and Mumbai.
-- Three device categories are available: Mobile, Laptop, and Tablet.
-- Transactions are categorized into Instant and Scheduled payment modes.
-- The dataset includes four currencies: INR, USD, EUR, and GBP.
+*Note: The notebook uses `scipy.stats.ttest_ind` with `equal_var=False`, which performs a two-sided Welch independent-samples t-test. The written alternative hypothesis is directional; a one-sided test would need to be specified explicitly if that is the intended test.*
 
-These are dataset-level observations, not necessarily real-world market trends.
+## 📈 10. Correlation Analysis
 
-## 💡 11. Business Recommendations
+The relationship between clicks and conversions is evaluated separately for Facebook and AdWords.
 
-Based on the analytical framework and observed transaction data, the following recommendations can be considered:
+| Advertising Platform | Correlation Coefficient | Interpretation |
+|---|---:|---|
+| Facebook | 0.87 | Strong positive correlation |
+| AdWords | 0.45 | Moderate positive correlation |
 
-1. **Improve Transaction Reliability:** Investigate failed transactions to identify potential causes and improve payment success rates.
+### Key Observations
 
-2. **Monitor Payment Trends:** Track monthly transaction performance to understand changes in payment activity.
+- Facebook has a stronger positive relationship between clicks and conversions in this dataset.
+- AdWords also shows a positive relationship, but it is weaker than Facebook's.
+- Correlation indicates association and does not prove that additional clicks cause additional conversions.
 
-3. **Optimize Payment Experience:** Analyze different payment methods to understand customer preferences.
+## 🤖 11. Regression Analysis
 
-4. **Strengthen Customer Experience:** Study transaction patterns across customer demographics and devices.
+A linear regression model is developed to estimate Facebook ad conversions based on Facebook ad clicks.
 
-5. **Monitor Banking Performance:** Compare transaction activity across sending and receiving banks.
+**Independent Variable (X):** Facebook Ad Clicks
 
-6. **Improve Financial Reporting:** Standardize currencies before calculating consolidated financial KPIs.
+**Dependent Variable (Y):** Facebook Ad Conversions
 
-## 📁 12. Project Structure
+### Model Evaluation
+
+| Evaluation Metric | Result |
+|---|---:|
+| R² Score | 76.35% |
+
+The notebook reports an R² score of **76.35%**, meaning the fitted linear model explains approximately 76.35% of the variation in Facebook conversions in the analyzed data.
+
+The model can be used to explore expected conversion levels for different click volumes. Its predictions should be treated as estimates, not guaranteed outcomes.
+
+## 📅 12. Time-Based Campaign Analysis
+
+### Weekly Conversion Analysis
+
+- Facebook conversions are grouped by weekday.
+- The notebook's observations identify Monday and Tuesday as having relatively high conversion totals.
+- Weekday patterns can help guide further investigation into campaign scheduling.
+
+### Monthly Conversion Analysis
+
+- Facebook conversions are aggregated by month.
+- The notebook describes an overall upward trajectory with fluctuations across several months.
+- Monthly comparisons can help identify periods that may require additional campaign review.
+
+### Monthly Cost per Conversion
+
+The project calculates monthly cost per Facebook conversion as:
+
+\[
+\text{Cost per Conversion} =
+\frac{\text{Total Monthly Facebook Ad Cost}}
+{\text{Total Monthly Facebook Conversions}}
+\]
+
+- The notebook identifies May and November as months with comparatively lower cost per conversion.
+- February is identified as having a comparatively higher cost per conversion.
+- These patterns can support further budget and campaign-efficiency analysis.
+
+## 🔍 13. Key Findings
+
+Based on the analysis documented in the notebook:
+
+1. Facebook recorded a higher mean daily conversion count (**11.74**) than AdWords (**5.98**).
+2. The Welch independent-samples t-test reported a very small p-value (**9.35 × 10⁻¹³⁴**).
+3. Facebook clicks had a stronger correlation with conversions (**0.87**) than AdWords clicks (**0.45**).
+4. The Facebook linear regression model achieved an R² score of **76.35%**.
+5. Monday and Tuesday were identified as relatively strong weekdays for Facebook conversions.
+6. May and November showed comparatively lower monthly Facebook cost per conversion, while February showed a higher value.
+7. The cointegration test in the notebook was used to investigate a possible long-term relationship between Facebook advertising cost and conversions.
+
+## 💡 14. Business Recommendations
+
+Based on the findings, the following actions can be considered:
+
+1. **Review Channel Allocation:** Evaluate Facebook's higher average conversion performance when planning campaign budgets.
+2. **Optimize AdWords Campaigns:** Investigate targeting, audience, and creative strategies to improve conversion performance.
+3. **Monitor Click Quality:** Review the relationship between clicks and conversions rather than focusing on clicks alone.
+4. **Use Conversion Forecasts Carefully:** Apply the regression model as an exploratory planning aid and validate it on unseen data before operational use.
+5. **Plan Around Monthly Trends:** Investigate why cost per conversion varied across months before making seasonal budget changes.
+6. **Continue Performance Monitoring:** Reassess results with new campaign data to check whether the observed patterns persist.
+
+## 📁 15. Project Structure
 
 ```text
-UPI-Transaction-Analytics/
+Marketing-Campaign-Analysis/
 │
 ├── README.md
 │
 ├── Dataset/
-│   └── UPI Transactions.xlsx
+│   └── marketing_campaign.csv
 │
-├── Dashboard/
-│   └── UPI Transactions.pbix
+├── Visualizations/
+│   ├── facebook_clicks_conversions_distribution.png
+│   ├── adwords_clicks_conversions_distribution.png
+│   ├── conversion_category_comparison.png
+│   ├── clicks_vs_conversions_by_platform.png
+│   ├── facebook_regression_fit.png
+│   ├── weekly_facebook_conversions.png
+│   ├── monthly_facebook_conversions.png
+│   └── monthly_cost_per_facebook_conversion.png
 │
-└── Screenshots/
-    └── Dashboard.png
+├── AB Testing (Marketing Campaigns).ipynb
+│
+└── requirements.txt
 ```
 
-## ⚙️ 13. How to Run the Project
+## ⚙️ 16. How to Run the Project
 
-Follow these steps to explore the dashboard:
+Follow these steps to run the analysis:
 
 1. Clone or download this GitHub repository.
-2. Download and install Microsoft Power BI Desktop.
-3. Open `UPI Transactions.pbix`.
-4. If necessary, update the Excel data source path.
-5. Apply changes and refresh the dataset.
-6. Explore the interactive dashboard using slicers and filters.
+2. Install Python and Jupyter Notebook.
+3. Install the required libraries:
 
-## 🚀 14. Future Enhancements
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Place `marketing_campaign.csv` in the expected dataset location or update the CSV path in the notebook.
+5. Open the Jupyter Notebook:
+
+   ```bash
+   jupyter notebook
+   ```
+
+6. Open `AB Testing (Marketing Campaigns).ipynb`.
+7. Run the cells to reproduce the analysis and visualizations.
+
+## 🚀 17. Future Enhancements
 
 Potential improvements for future versions include:
 
-- Add advanced transaction failure analysis.
-- Implement drill-through pages for detailed transaction investigation.
-- Develop customer segmentation.
-- Add anomaly detection for unusual transaction patterns.
-- Integrate SQL as a data source.
-- Publish the dashboard to Power BI Service.
-- Implement scheduled data refresh.
-- Add advanced time intelligence calculations.
+- Add a dedicated conversion-rate comparison using clearly defined denominators.
+- Validate regression performance using a train-test split or cross-validation.
+- Check model assumptions and residual patterns.
+- Add confidence intervals and effect-size measures to the statistical comparison.
+- Explore campaign performance across additional segments and time periods.
+- Build an interactive dashboard to complement the notebook analysis.
 
-## 📚 15. Learning Outcomes
+## 📚 18. Learning Outcomes
 
-Through this project, the following practical skills can be demonstrated:
+Through this project, the following practical skills are demonstrated:
 
-- Understanding real-world-style financial transaction data.
-- Performing data preparation using Power Query.
-- Developing analytical measures using DAX.
-- Designing interactive Power BI dashboards.
-- Identifying transaction trends and patterns.
-- Translating analytical findings into business recommendations.
-- Presenting data in a business-friendly format.
+- Comparing marketing campaign performance using Python.
+- Performing exploratory data analysis on campaign metrics.
+- Applying correlation analysis to business questions.
+- Conducting statistical hypothesis testing.
+- Building and evaluating a linear regression model.
+- Analyzing weekly and monthly campaign trends.
+- Translating analytical results into business recommendations.
 
-## 👨‍💻 16. Author
+## 👨‍💻 19. Author
 
-**Your Name**
+**Shubham Bisht**
 
-Aspiring Data Analyst | Power BI Developer
+Aspiring Data Analyst | Python | SQL | Power BI | Data Analytics
 
-Skills: Power BI | SQL | Excel | DAX | Power Query | Data Analytics
+## ⭐ 20. Feedback & Contributions
 
-## ⭐ 17. Feedback & Contributions
-
-If you find this project useful or interesting, feel free to explore the repository, share your feedback, and suggest improvements.
-
-**Thank you for visiting!**
+If you find this project useful, feel free to explore the repository, share feedback, and suggest improvements.
